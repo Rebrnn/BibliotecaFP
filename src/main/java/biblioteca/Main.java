@@ -43,6 +43,15 @@ public class Main {
                             int id = Integer.parseInt(leer(entrada, "ID: "));
                             System.out.println(biblioteca.eliminar(id) ? "Libro eliminado." : "Libro inexistente o prestado.");
                         }
+                        case "6" -> {
+                            try {
+                                biblioteca.exportarCsv(java.nio.file.Path.of("catalogo.csv"));
+                                System.out.println("Catálogo exportado a catalogo.csv");
+                            } catch (java.io.IOException ex) {
+                                System.out.println("No se pudo exportar: " + ex.getMessage());
+                            }
+                        }
+
                         case "0" -> { System.out.println("Hasta pronto."); return; }
                         default -> System.out.println("Opción no válida.");
                     }

@@ -4,6 +4,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 
 /** Lógica de negocio del catálogo y los préstamos. */
 public class Biblioteca {
@@ -47,4 +53,25 @@ public class Biblioteca {
         }
         return texto.strip();
     }
+    public void exportarCsv(Path destino) throws IOException {
+    try (BufferedWriter w = Files.newBufferedWriter(destino, StandardCharsets.UTF_8)) {
+        w.write("id;titulo;autor;prestatario");
+        w.newLine();
+        for (Libro libro : libros.values()) {
+            w.write(libro.id() + ";" + escapar(libro.titulo()) + ";"
+                    + escapar(libro.autor()) + ";"
+                    + (libro.disponible() ? "" : escapar(libro.prestatario())));
+            w.newLine();
+        }
+    }
+}
+
+private static String escapar(String campo) {
+    if (campo == null) return "";
+    if (campo.contains(";") || campo.contains("\"")) {
+        return "\"" + campo.replace("\"", "\"\"") + "\"";
+    }
+    return campo;
+}
+
 }

@@ -6,7 +6,19 @@ import java.util.List;
 import java.util.Map;
 
 /** Lógica de negocio del catálogo y los préstamos. */
+
 public class Biblioteca {
+    public List<Libro> buscarPorTitulo(String texto) {
+    String filtro = validar(texto).toLowerCase();
+    List<Libro> resultado = new ArrayList<>();
+    for (Libro libro : libros.values()) {
+        if (libro.titulo().toLowerCase().contains(filtro)) {
+            resultado.add(libro);
+        }
+    }
+    return resultado;
+    }
+
     private final Map<Integer, Libro> libros = new LinkedHashMap<>();
     private int siguienteId = 1;
 

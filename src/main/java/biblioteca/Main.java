@@ -20,7 +20,11 @@ public class Main {
                         case "1" -> {
                             if (biblioteca.listar().isEmpty()) System.out.println("Catálogo vacío.");
                             for (Libro libro : biblioteca.listar()) {
-                                String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
+                                String estado = libro.disponible()
+                                ? "Disponible"
+                                : "Prestado a " + libro.prestatario()
+                                + " | Devolución: " + libro.fechaDevolucion()
+                                + (libro.retrasado() ? " | RETRASADO" : "");
                                 System.out.printf("%d | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), estado);
                             }
                         }

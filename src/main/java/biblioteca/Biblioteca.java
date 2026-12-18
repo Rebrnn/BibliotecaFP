@@ -1,5 +1,6 @@
 package biblioteca;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -23,8 +24,10 @@ public class Biblioteca {
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible()) return false;
-        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), validar(persona)));
-        return true;
+            LocalDate hoy = LocalDate.now();
+            libros.put(id, new Libro(id, libro.titulo(), libro.autor(), validar(persona),
+                hoy, hoy.plusDays(14)));
+            return true;
     }
 
     public boolean devolver(int id) {
@@ -33,6 +36,7 @@ public class Biblioteca {
         libros.put(id, new Libro(id, libro.titulo(), libro.autor(), null));
         return true;
     }
+
 
     public boolean eliminar(int id) {
         Libro libro = libros.get(id);
@@ -46,5 +50,10 @@ public class Biblioteca {
             throw new IllegalArgumentException("El texto no puede estar vacío.");
         }
         return texto.strip();
+    }
+
+    public Object buscarPorTitulo(String string) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'buscarPorTitulo'");
     }
 }
